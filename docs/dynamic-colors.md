@@ -17,7 +17,7 @@ Install the plugin as a direct application dependency, sync, then rebuild the
 Android app. Updating JavaScript alone cannot add a native method to an installed APK.
 
 ```sh
-npm install @rdlabo/capacitor-native-ui
+npm install @webview-native-ui/capacitor-plugin
 npx cap sync android
 npx cap run android
 ```
@@ -32,7 +32,7 @@ import {
   type DynamicColorScheme,
   type MaterialColorScheme,
   type MaterialColorRole,
-} from '@rdlabo/capacitor-native-ui';
+} from '@webview-native-ui/capacitor-plugin';
 ```
 
 The native getter and root exports are included in 2.1.3. Older installations such
@@ -126,7 +126,7 @@ The plugin acquires colors; the theme owns conversion and CSS lifecycle. No call
 to `enableNativeUI()` or other projection setup is needed.
 
 ```ts
-import { getDynamicColorScheme, addDynamicColorListener } from '@rdlabo/capacitor-native-ui';
+import { getDynamicColorScheme, addDynamicColorListener } from '@webview-native-ui/capacitor-plugin';
 import { enableDynamicColors } from '@rdlabo/ionic-theme-md3/dynamic-colors';
 
 const theme = await enableDynamicColors({

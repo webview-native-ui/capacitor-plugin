@@ -5,7 +5,7 @@ Use this guide for an Ionic app with Capacitor 8 and the iOS 27 theme. To keep y
 ## 1. Install the packages
 
 ```sh
-npm install @rdlabo/capacitor-native-ui @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable
+npm install @webview-native-ui/capacitor-plugin @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable
 ```
 
 The iOS build requires an iOS project. This setup uses the iOS 27 theme preset and Foldable 8.5 or later within version 8.
@@ -42,7 +42,7 @@ The stylesheet includes the rail layout and system dark palette. The preset supp
 After the app shell mounts, start the default runtime:
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 await enableNativeUI();
 ```
@@ -51,7 +51,7 @@ In the same standard setup, connect device layout after `ion-app` renders. This 
 
 ```ts
 import { Foldable } from '@erkamyaman/capacitor-foldable';
-import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
 const updateLayout = async () => {

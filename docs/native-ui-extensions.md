@@ -15,7 +15,7 @@ Extensions use the same [projection model](https://docs.rdlabo.dev/projects/capa
 Start with an existing Capacitor 8 app and install the plugin if you have not already:
 
 ```sh
-npm install @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
+npm install @webview-native-ui/capacitor-plugin @erkamyaman/capacitor-foldable
 ```
 
 Choose the native platform you want to support:
@@ -24,13 +24,13 @@ Choose the native platform you want to support:
 - **iOS:** use your Capacitor iOS project, Xcode 26+, and an iOS 26+ device or simulator. Follow step 1, the [SwiftUI registration](#2a-register-a-swiftui-view-on-ios), and steps 3–4. To also project standard controls, follow [Ionic setup](https://docs.rdlabo.dev/projects/capacitor-native-ui/docs/setup) or [HTML setup](https://docs.rdlabo.dev/projects/capacitor-native-ui/docs/framework-independent).
 - **Both:** share the DOM reader from step 1 and register native content for the same name on each platform.
 
-The TypeScript examples below use the Ionic entry. Without Ionic, import both `defineNativeUI` and `enableNativeUI` from `@rdlabo/capacitor-native-ui/core`.
+The TypeScript examples below use the Ionic entry. Without Ionic, import both `defineNativeUI` and `enableNativeUI` from `@webview-native-ui/capacitor-plugin/core`.
 
 ## 1. Define a DOM reader
 
 ```ts
 // src/native-ui/counter.ts
-import { defineNativeUI } from '@rdlabo/capacitor-native-ui';
+import { defineNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 export const counter = defineNativeUI({
   name: 'app.counter',
@@ -70,7 +70,7 @@ The shell observes DOM changes and sends the new props to the native content. St
 
 For CocoaPods projects, first complete the [Engine Podfile setup](https://docs.rdlabo.dev/projects/capacitor-native-ui/docs/setup#4-build-sync-and-run). SwiftPM resolves Engine automatically.
 
-Run `npx cap sync ios` after installing the plugin, then add a Swift file to the application's Xcode target. Import `NativeUIPlugin`, the module supplied by `@rdlabo/capacitor-native-ui`. Keep your existing SPM or CocoaPods integration.
+Run `npx cap sync ios` after installing the plugin, then add a Swift file to the application's Xcode target. Import `NativeUIPlugin`, the module supplied by `@webview-native-ui/capacitor-plugin`. Keep your existing SPM or CocoaPods integration.
 
 ```swift
 import SwiftUI
@@ -197,7 +197,7 @@ The `decode` callback runs before accepting the projection. If it throws, that s
 ## 3. Enable with local definitions
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 import { counter } from './native-ui/counter';
 
 const shell = await enableNativeUI({ ionic: { auto: false }, extensions: [counter] });

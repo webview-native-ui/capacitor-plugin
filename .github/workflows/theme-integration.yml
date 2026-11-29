@@ -42,7 +42,7 @@ jobs:
         run: npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP"
       - name: Test real theme demo against candidate archive
         working-directory: theme
-        run: npm run test:native-candidate -- "$RUNNER_TEMP"/rdlabo-capacitor-native-ui-*.tgz --e2e --shard=${{ matrix.shard }}/2
+        run: npm run test:native-candidate -- "$RUNNER_TEMP"/webview-native-ui-capacitor-plugin-*.tgz --e2e --shard=${{ matrix.shard }}/2
         env:
           CI: 'true'
       - uses: actions/upload-artifact@v5

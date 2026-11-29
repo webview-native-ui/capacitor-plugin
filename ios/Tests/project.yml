@@ -28,7 +28,7 @@ targets:
     dependencies:
       - target: TestHost
       - package: NativeUI
-        product: RdlaboCapacitorNativeUi
+        product: WebviewNativeUiCapacitorPlugin
       - package: NativeUI
         product: NativeUICore
     settings:

@@ -23,7 +23,7 @@ See [shared configuration](https://webview-native-ui.com/projects/capacitor-nati
 Install Native UI and the required Foldable device-state plugin as direct application dependencies:
 
 ```sh
-npm install @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
+npm install @webview-native-ui/capacitor-plugin @erkamyaman/capacitor-foldable
 ```
 
 For Ionic, follow the [standard setup](https://webview-native-ui.com/projects/capacitor-native-ui/docs/ionic-vertical-bars): load your rail CSS, configure navigation, then connect Foldable's initial layout and `layoutChange` events before starting one runtime. The [integration below](#use-with-capacitor-foldable) also covers existing runtimes and application-owned CSS. Build your Web assets, run `npx cap sync ios`, and rebuild the native app.
@@ -58,9 +58,9 @@ After loading [the rail stylesheet](https://webview-native-ui.com/projects/ionic
 
 ```ts
 import { Foldable } from '@erkamyaman/capacitor-foldable';
-import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 const applyLayout = async () => {
   setVerticalBarsLayout(await resolveVerticalBarsLayout(Foldable));
@@ -108,7 +108,7 @@ The SwiftUI surface is clipped and hit-tested to the system rail. Web content re
 Native popover presentation is limited to popovers anchored to accepted native Vertical Bars `ion-button` controls. It is available with the standalone Vertical Bars runtime; the full Native UI is not required. Enable it explicitly when starting the runtime (`popover` defaults to `false`):
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 const rail = await enableNativeUI({
   ionic: { verticalBars: { popover: true } },
