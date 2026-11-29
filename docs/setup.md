@@ -4,6 +4,8 @@ Use this guide for an Ionic app with Capacitor 8 and the iOS 27 theme. To keep y
 
 ## 1. Install the packages
 
+If your app already depends on `@rdlabo/capacitor-native-ui`, follow the [package rename migration guide](migration.md#move-to-the-new-npm-package).
+
 ```sh
 npm install @webview-native-ui/capacitor-plugin @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable
 ```

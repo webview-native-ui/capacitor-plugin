@@ -6,9 +6,27 @@ title: Migration
 
 ## Move to the new npm package
 
-If your Ionic theme uses the plugin, update to a theme version that supports the new npm name before migrating the app.
+Migrate after the first `@webview-native-ui/capacitor-plugin` release is available on npm. If your Ionic theme uses the plugin, select a theme release that supports the new package name.
 
-Replace `@rdlabo/capacitor-native-ui` with `@webview-native-ui/capacitor-plugin` in application dependencies and imports, including subpaths such as `/core` and `/integration`. Run `npx cap sync` after installing the new package. If you manage the native dependency manually, update the SwiftPM product or CocoaPods pod from `RdlaboCapacitorNativeUi` to `WebviewNativeUiCapacitorPlugin`. SwiftPM apps still import `NativeUIPlugin`.
+1. From the Capacitor app directory, replace the dependency. Commit the resulting manifest and lockfile together.
+
+   ```sh
+   npm uninstall @rdlabo/capacitor-native-ui
+   npm install @webview-native-ui/capacitor-plugin
+   ```
+
+2. Replace the package prefix in application imports, lazy imports, test mocks, and bundler aliases. Keep the existing subpath. For example, `@rdlabo/capacitor-native-ui/core` becomes `@webview-native-ui/capacitor-plugin/core`. The same replacement applies to the root entry, `/integration`, and `/vertical-bars`.
+
+3. For iOS, Capacitor sync updates the generated SwiftPM product or Podfile entry. If you link the plugin manually, replace `RdlaboCapacitorNativeUi` with `WebviewNativeUiCapacitorPlugin` and update any local plugin path to `node_modules/@webview-native-ui/capacitor-plugin`. SwiftPM apps can keep `import NativeUIPlugin`. In CocoaPods apps, change any explicit `import RdlaboCapacitorNativeUi` to `import WebviewNativeUiCapacitorPlugin`. CocoaPods apps must also [align the local Engine pod with the installed plugin](configuration.md#native-project-setup) before syncing.
+
+4. Build your app’s Web assets, then sync and rebuild the native apps you ship.
+
+   ```sh
+   npm run build
+   npx cap sync
+   ```
+
+   Check that the sync output lists `@webview-native-ui/capacitor-plugin` once per platform. If it also lists the old name, run `npm explain @rdlabo/capacitor-native-ui` to identify the dependency that still installs it.
 
 ## Simplify an existing iOS setup
 
