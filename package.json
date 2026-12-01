@@ -10,7 +10,7 @@
     "url": "https://github.com/webview-native-ui/capacitor-plugin/issues"
   },
   "type": "module",
-  "name": "@rdlabo/capacitor-native-ui",
+  "name": "@webview-native-ui/capacitor-plugin",
   "description": "Web-owned native UI projection for Capacitor",
   "keywords": [
     "capacitor",
@@ -51,7 +51,7 @@
     "ios/Sources",
     "ios/Tests",
     "Package.swift",
-    "RdlaboCapacitorNativeUi.podspec",
+    "WebviewNativeUiCapacitorPlugin.podspec",
     "LICENSE",
     "README.md",
     "docs",
@@ -80,7 +80,7 @@
     "access": "public"
   },
   "peerDependencies": {
-    "@capacitor/core": ">=8.0.0 <9",
+    "@capacitor/core": "^9.0.0",
     "@ionic/core": ">=8.8.1 <10"
   },
   "capacitor": {
@@ -103,10 +103,16 @@
     "@rdlabo/ionic-theme-utils": "0.1.5",
     "@webview-native-ui/engine": "1.0.11"
   },
+  "overrides": {
+    "@webview-native-ui/engine": {
+      "@capacitor/core": "$@capacitor/core"
+    }
+  },
   "devDependencies": {
-    "@capacitor/android": "^8.5.3",
-    "@capacitor/core": "^8.5.2",
-    "@capacitor/ios": "^8.5.2",
+    "@capacitor/cli": "^9.0.0",
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
     "@ionic/core": "8.8.19",
     "@rdlabo/capacitor-docgen": "^0.4.1",
     "@rollup/plugin-node-resolve": "^16.0.0",

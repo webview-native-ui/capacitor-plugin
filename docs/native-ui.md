@@ -17,14 +17,14 @@ Already using the iOS theme? Follow [Add Native UI to your theme](https://webvie
 Install the native package as a direct application dependency so Capacitor can discover it:
 
 ```bash
-npm install @rdlabo/capacitor-native-ui @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable
+npm install @webview-native-ui/capacitor-plugin @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable
 npx cap sync ios
 ```
 
 Use the [standard setup](setup.md) first. Its theme preset, device service and single startup call include Vertical Bars by default. The following is the runtime API reference, not another startup call:
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 const shell = await enableNativeUI();
 ```
@@ -32,7 +32,7 @@ const shell = await enableNativeUI();
 `enableNativeUI()` also reads the WebView's effective top-left corner radius and applies it to page transitions. To configure only the transition without enabling native controls, call:
 
 ```ts
-import { configureNativeTransition } from '@rdlabo/capacitor-native-ui';
+import { configureNativeTransition } from '@webview-native-ui/capacitor-plugin';
 
 await configureNativeTransition();
 ```
@@ -58,12 +58,12 @@ Snapshot preparation uses the same setting with Engine 1.0.7. With the default `
 | Plugin installed or updated         | Run `npx cap sync ios`, then rebuild the native app.                                                                                        |
 | SPM or CocoaPods                    | Keep the existing dependency manager; both are supported.                                                                                   |
 | Optional CocoaPods-to-SPM migration | Run `npx cap spm-migration-assistant`, then link the generated `CapApp-SPM` package to the app target in Xcode.                             |
-| Ordinary native glass               | Requires Xcode 26+, Capacitor 8 and iOS 26+.                                                                                                |
+| Ordinary native glass               | Requires Xcode 26+, Capacitor 9 and iOS 26+.                                                                                                |
 | Web, Android, SSR or older iOS      | Retain the Web implementation.                                                                                                              |
 
 No per-page registration, component list, native callback or Swift view controller is required.
 
-This is an opt-in feature. The ordinary `@rdlabo/ionic-theme-ios27` theme entry point does not import Capacitor. Native runtime entry points require `@capacitor/core`, including in browser builds. Native sources are still detected and built by Capacitor's sync when `@rdlabo/capacitor-native-ui` is a direct dependency of a Capacitor project, even if the application does not call `enableNativeUI()`.
+This is an opt-in feature. The ordinary `@rdlabo/ionic-theme-ios27` theme entry point does not import Capacitor. Native runtime entry points require `@capacitor/core`, including in browser builds. Native sources are still detected and built by Capacitor's sync when `@webview-native-ui/capacitor-plugin` is a direct dependency of a Capacitor project, even if the application does not call `enableNativeUI()`.
 
 Native light/dark appearance is resolved from each source element’s computed style. See [Light and dark appearance](https://webview-native-ui.com/projects/capacitor-native-ui/docs/appearance) for theme inheritance, priority, live updates and the shared Vertical Bars behavior.
 
@@ -424,7 +424,7 @@ try {
 }
 ```
 
-For a non-interactive background covered by a custom overlay, use `shell.suspend({ covered: true })` to reuse prepared native images. This works with HTML sources without Ionic or theme CSS. Images retain the native capture's dimensions and their offset from the source DOM; they do not resize the application's controls. The browser applies subsequent translation and scaling together with the source. Resume after the overlay closes to restore live Native UI. No image is captured on the presentation path; missing images or unsupported native binaries retain the existing Web fallback. Android app-local Compose extensions use the same handoff on API 26+, including translucent content captured with its background; API 24–25 retain Web fallback for covered surfaces. Use plain `suspend()` whenever the Web controls must remain interactive, including navigation. A plain suspension takes precedence over a nested covered suspension.
+For a non-interactive background covered by a custom overlay, use `shell.suspend({ covered: true })` to reuse prepared native images. This works with HTML sources without Ionic or theme CSS. Images retain the native capture's dimensions and their offset from the source DOM; they do not resize the application's controls. The browser applies subsequent translation and scaling together with the source. Resume after the overlay closes to restore live Native UI. No image is captured on the presentation path; missing images or unsupported native binaries retain the existing Web fallback. Android app-local Compose extensions use the same handoff on API 26+, including translucent content captured with its background. Use plain `suspend()` whenever the Web controls must remain interactive, including navigation. A plain suspension takes precedence over a nested covered suspension.
 
 Suspensions are nestable and `resume()` is idempotent. Native projection resumes only after every active suspension has been released, using the current DOM rather than a stale snapshot.
 
@@ -434,7 +434,7 @@ The native material and control appearance follow the running iOS version; an iO
 
 iPhone Duo support, including standalone Vertical Bars, is stable starting with version 2.0.0.
 
-The standalone Vertical Control Area entry point (`@rdlabo/capacitor-native-ui/vertical-bars`) works with application-supplied Web layout. The theme package offers a [standalone rail stylesheet](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/vertical-bars-layout), `@rdlabo/ionic-theme-ios27/dist/css/vertical-bars.css`, which can be used without loading the full iOS 27 appearance. Call `enableNativeUI({ controls: 'verticalOnly' })` for this use case; its default selection targets controls placed in the vertical area. Apps already calling `enableNativeUI()` should keep that single runtime rather than starting both. See [Device layout and split panes](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/vertical-bars-layout) for the complete setup, including hinge posture and the split-pane layout for apps that do not use this shell at all.
+The standalone Vertical Control Area entry point (`@webview-native-ui/capacitor-plugin/vertical-bars`) works with application-supplied Web layout. The theme package offers a [standalone rail stylesheet](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/vertical-bars-layout), `@rdlabo/ionic-theme-ios27/dist/css/vertical-bars.css`, which can be used without loading the full iOS 27 appearance. Call `enableNativeUI({ controls: 'verticalOnly' })` for this use case; its default selection targets controls placed in the vertical area. Apps already calling `enableNativeUI()` should keep that single runtime rather than starting both. See [Device layout and split panes](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/vertical-bars-layout) for the complete setup, including hinge posture and the split-pane layout for apps that do not use this shell at all.
 
 Vertical Bars uses a SwiftUI `TabView` and toolbar in the system rail. Ionic remains the source of labels, icons, selected/disabled state and actions. See [Vertical Bars](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars) for rail layout, native fallback and supported overlays.
 

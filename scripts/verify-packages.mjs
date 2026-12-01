@@ -16,7 +16,7 @@ try {
   );
   assert.equal(packed.length, 1);
   sourceFiles.forEach((file, index) => assert.equal(readFileSync(file, 'utf8'), originals[index], `${file} changed while packing`));
-  const nativeName = '@rdlabo/capacitor-native-ui';
+  const nativeName = '@webview-native-ui/capacitor-plugin';
   const manifests = new Map();
   for (const archive of packed) {
     const manifest = JSON.parse(execFileSync('tar', ['-xOf', join(dir, archive.filename), 'package/package.json'], { encoding: 'utf8' }));
@@ -85,14 +85,14 @@ try {
       assert.equal(manifest.capacitor.android.src, 'android');
       assert(files.has('Package.swift'));
       assert(
-        readFileSync(join(packageRoot, 'Package.swift'), 'utf8').includes('name: "RdlaboCapacitorNativeUi"'),
+        readFileSync(join(packageRoot, 'Package.swift'), 'utf8').includes('name: "WebviewNativeUiCapacitorPlugin"'),
         'Capacitor-generated SPM product must exist',
       );
       assert(files.has('packages/native-ui-core/ios/Sources/NativeUICore/NativeUIController.swift'));
       assert(files.has('android/src/main/java/shared-core/dev/rdlabo/nativeui/core/NativeUIController.kt'));
       assert(files.has('android/build.gradle'));
       assert(files.has('android/proguard-rules.pro'));
-      assert(files.has('RdlaboCapacitorNativeUi.podspec'));
+      assert(files.has('WebviewNativeUiCapacitorPlugin.podspec'));
       assert(files.has('ios/Sources/NativeUIPlugin/NativeUIPlugin.swift'));
       assert(files.has('android/src/main/java/dev/rdlabo/capacitor/nativeui/NativeUIPlugin.kt'));
       // The published JavaScript and native binaries must register the same bridge.
@@ -116,7 +116,7 @@ try {
   // Layout resolution alone must not load Capacitor, Ionic or theme utilities.
   execFileSync(process.execPath, ['--input-type=module', '-e', `
     import assert from 'node:assert/strict';
-    import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+    import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
     assert.equal(typeof resolveVerticalBarsLayout, 'function');
     const provider = {
       getBarPlacement: async () => ({verticalBarEdge:'trailing',inset:84}),
@@ -139,7 +139,7 @@ try {
       '-e',
       `
     import assert from 'node:assert/strict';
-    import { enableNativeUI } from '@rdlabo/capacitor-native-ui/core';
+    import { enableNativeUI } from '@webview-native-ui/capacitor-plugin/core';
     import { enableSupportIonicOverlays } from '@webview-native-ui/engine/ionic';
     assert.equal(typeof enableNativeUI, 'function');
     assert.equal(typeof enableSupportIonicOverlays, 'function');
@@ -155,8 +155,8 @@ try {
   buildSync({
     stdin: {
       contents: `
-        import { enableNativeUI as source } from './node_modules/@rdlabo/capacitor-native-ui/src/core.ts';
-        import { enableNativeUI as published } from '@rdlabo/capacitor-native-ui/core';
+        import { enableNativeUI as source } from './node_modules/@webview-native-ui/capacitor-plugin/src/core.ts';
+        import { enableNativeUI as published } from '@webview-native-ui/capacitor-plugin/core';
         if (source !== published) throw new Error('Source and public entries must share Core state');
       `,
       resolveDir: dir,
@@ -173,8 +173,8 @@ try {
   writeFileSync(
     consumer,
     `
-    import { enableNativeUI } from '@rdlabo/capacitor-native-ui/core';
-    import { getDynamicColorScheme, addDynamicColorListener, materialColorRoles, type DynamicColorScheme, type MaterialColorScheme, type MaterialColorRole } from '@rdlabo/capacitor-native-ui';
+    import { enableNativeUI } from '@webview-native-ui/capacitor-plugin/core';
+    import { getDynamicColorScheme, addDynamicColorListener, materialColorRoles, type DynamicColorScheme, type MaterialColorScheme, type MaterialColorRole } from '@webview-native-ui/capacitor-plugin';
     async function colorContract() {
       const scheme: DynamicColorScheme = await getDynamicColorScheme();
       const role: MaterialColorRole = materialColorRoles[0];
@@ -185,7 +185,7 @@ try {
       const listener = await addDynamicColorListener(() => {});
       await listener.remove();
     }
-    import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+    import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
     async function layoutContract() {
       const layout: {edge?: 'leading' | 'trailing' | null; inset?: number; toolbarTop?: number} =
         await resolveVerticalBarsLayout({getBarPlacement:async()=>({verticalBarEdge:'trailing',inset:84})});
@@ -264,6 +264,7 @@ try {
     { cwd: dir, stdio: 'inherit' },
   );
   // Only external dependencies come from this checkout; all packages resolve from archives.
+  mkdirSync(join(dir, 'node_modules/@rdlabo'));
   for (const name of ['@ionic', '@stencil', '@rdlabo/ionic-theme-utils', 'ionicons', 'typescript']) {
     symlinkSync(resolve('node_modules', name), join(dir, 'node_modules', name), 'dir');
   }
@@ -274,17 +275,17 @@ try {
       '-e',
       `
     import assert from 'node:assert/strict';
-    import * as native from '@rdlabo/capacitor-native-ui';
-    import * as vertical from '@rdlabo/capacitor-native-ui/vertical-bars';
+    import * as native from '@webview-native-ui/capacitor-plugin';
+    import * as vertical from '@webview-native-ui/capacitor-plugin/vertical-bars';
     assert.equal(typeof native.enableNativeUI, 'function');
     assert.equal(typeof native.getDynamicColorScheme, 'function');
     assert.equal(typeof native.addDynamicColorListener, 'function');
     assert(native.materialColorRoles.includes('primary'));
     assert.equal(typeof vertical.enableVerticalControlArea, 'function');
     assert.equal(vertical.withNativeUITransition, undefined);
-    await assert.rejects(import('@rdlabo/capacitor-native-ui/dynamic-colors'), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' });
+    await assert.rejects(import('@webview-native-ui/capacitor-plugin/dynamic-colors'), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' });
     assert.deepEqual(await native.getDynamicColorScheme(), { available: false, systemDark: false });
-    const integration = await import('@rdlabo/capacitor-native-ui/integration');
+    const integration = await import('@webview-native-ui/capacitor-plugin/integration');
     assert.equal(integration.connectNativeUITransition, undefined);
     assert.equal(typeof integration.suspendNativeUI, 'function');
   `,
@@ -297,7 +298,7 @@ try {
       '-e',
       `
     const assert = require('node:assert/strict');
-    const native = require('@rdlabo/capacitor-native-ui');
+    const native = require('@webview-native-ui/capacitor-plugin');
     assert.equal(typeof native.enableNativeUI, 'function');
     assert.equal(typeof native.getDynamicColorScheme, 'function');
     assert.equal(typeof native.addDynamicColorListener, 'function');

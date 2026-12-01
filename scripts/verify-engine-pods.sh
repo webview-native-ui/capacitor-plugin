@@ -6,21 +6,20 @@ ENGINE_PODS_CAPACITOR=$(cd "$ENGINE_PODS_CAPACITOR" && pwd)
 ENGINE_PODS_TEMP=$(mktemp -d)
 trap 'rm -rf "$ENGINE_PODS_TEMP"' EXIT
 archive=$(npm pack . --ignore-scripts --json --pack-destination "$ENGINE_PODS_TEMP" | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8"))[0].filename')
-mkdir -p "$ENGINE_PODS_TEMP/node_modules/@rdlabo/capacitor-native-ui"
-tar -xzf "$ENGINE_PODS_TEMP/$archive" --strip-components=1 -C "$ENGINE_PODS_TEMP/node_modules/@rdlabo/capacitor-native-ui"
+mkdir -p "$ENGINE_PODS_TEMP/node_modules/@webview-native-ui/capacitor-plugin"
+tar -xzf "$ENGINE_PODS_TEMP/$archive" --strip-components=1 -C "$ENGINE_PODS_TEMP/node_modules/@webview-native-ui/capacitor-plugin"
 engine_requirement=$(node -p "require('./package.json').dependencies['@webview-native-ui/engine']")
 archive=$(npm pack "@webview-native-ui/engine@$engine_requirement" --ignore-scripts --json --pack-destination "$ENGINE_PODS_TEMP" | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8"))[0].filename')
 mkdir -p "$ENGINE_PODS_TEMP/node_modules/@webview-native-ui/engine"
 tar -xzf "$ENGINE_PODS_TEMP/$archive" --strip-components=1 -C "$ENGINE_PODS_TEMP/node_modules/@webview-native-ui/engine"
 mkdir -p "$ENGINE_PODS_TEMP/ios/App"
 cat > "$ENGINE_PODS_TEMP/ios/App/Podfile" <<RUBY
-platform :ios, '15.0'
+platform :ios, '16.0'
 install! 'cocoapods', :integrate_targets => false
 use_frameworks!
 def capacitor_pods
   pod 'Capacitor', :path => '$ENGINE_PODS_CAPACITOR'
-  pod 'CapacitorCordova', :path => '$ENGINE_PODS_CAPACITOR'
-  pod 'RdlaboCapacitorNativeUi', :path => '../../node_modules/@rdlabo/capacitor-native-ui'
+  pod 'WebviewNativeUiCapacitorPlugin', :path => '../../node_modules/@webview-native-ui/capacitor-plugin'
 end
 target 'App' do
   capacitor_pods
@@ -28,4 +27,4 @@ target 'App' do
 end
 RUBY
 pod install --project-directory="$ENGINE_PODS_TEMP/ios/App"
-xcodebuild -project "$ENGINE_PODS_TEMP/ios/App/Pods/Pods.xcodeproj" -scheme RdlaboCapacitorNativeUi -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+xcodebuild -project "$ENGINE_PODS_TEMP/ios/App/Pods/Pods.xcodeproj" -scheme WebviewNativeUiCapacitorPlugin -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build

@@ -1,6 +1,12 @@
 # Capacitor Native UI
 
-Render supported Web controls natively on iOS, use Android Dynamic Color, or add custom SwiftUI and Compose views to a Capacitor app.
+`@webview-native-ui/capacitor-plugin` renders supported Web controls natively on iOS, provides Android Dynamic Color, and lets apps add custom SwiftUI and Compose views.
+
+For Capacitor 8 apps, keep using `@rdlabo/capacitor-native-ui@2`.
+
+With Capacitor 9, npm’s default settings install the plugin with an Engine peer warning. Apps using strict peer resolution need the [Engine peer dependency override](docs/migration.md#move-to-the-new-npm-package).
+
+Already using `@rdlabo/capacitor-native-ui`? Follow the [package rename migration guide](docs/migration.md#move-to-the-new-npm-package).
 
 For a complete Ionic app setup combining iOS Native UI and Android Dynamic Color, follow [WebView Native UI Standard setup](https://webview-native-ui.com/standard-setup).
 
@@ -32,7 +38,7 @@ Render your own SwiftUI or Android Compose content through [app-local extensions
 
 ## Requirements
 
-Native startup requires Capacitor 8 and an iOS or Android project. Android extensions require API 24+ and Kotlin/Compose. Ordinary native rendering requires iOS 26+ and Xcode 26+. The Ionic adapter declares Ionic `>=8.8.1 <10`, with automated E2E validation on Ionic 9; the `/core` HTML adapter requires no Ionic or theme package. [Vertical Bars](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars) and [extension placement](https://webview-native-ui.com/projects/capacitor-native-ui/docs/native-ui-extensions#content-and-placement-are-independent) have additional device requirements.
+Native startup requires Capacitor 9 and an iOS or Android project. Android extensions require API 26+ and Kotlin/Compose. Ordinary native rendering requires iOS 26+ and Xcode 26+. The Ionic adapter declares Ionic `>=8.8.1 <10`, with automated E2E validation on Ionic 9; the `/core` HTML adapter requires no Ionic or theme package. [Vertical Bars](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars) and [extension placement](https://webview-native-ui.com/projects/capacitor-native-ui/docs/native-ui-extensions#content-and-placement-are-independent) have additional device requirements.
 
 For standard controls, follow the setup guide for your markup; the Ionic and HTML adapters use different imports. For custom native content, start directly with the [extensions guide](https://webview-native-ui.com/projects/capacitor-native-ui/docs/native-ui-extensions).
 
@@ -70,7 +76,7 @@ npm run build
 npm pack --ignore-scripts --pack-destination /tmp
 ```
 
-From a migrated theme checkout, run `npm run test:native-candidate -- /tmp/rdlabo-capacitor-native-ui-VERSION.tgz --e2e`. The command creates an isolated copy, installs the archive for both the theme and demo, then runs package checks, integration unit tests, the production build, and browser tests. Add `--simulator=UDID` to run the existing simulator suites. The original checkout and its lockfiles are preserved; the temporary copy remains available for diagnostics.
+From a migrated theme checkout, run `npm run test:native-candidate -- /tmp/webview-native-ui-capacitor-plugin-VERSION.tgz --e2e`. The command creates an isolated copy, installs the archive for both the theme and demo, then runs package checks, integration unit tests, the production build, and browser tests. Add `--simulator=UDID` to run the existing simulator suites. The original checkout and its lockfiles are preserved; the temporary copy remains available for diagnostics.
 
 ## Releases
 
@@ -78,7 +84,7 @@ The plugin has an independent version from the theme. Run `npm run release` from
 
 Pin Engine to the same exact version in both npm manifests, `Package.swift`, the podspec and Android Gradle dependency, and update the lockfile together. A floating npm range can resolve a newer Engine than the native dependencies and break installation.
 
-Before the first release, configure the npm trusted publisher for `webview-native-ui/capacitor-plugin`, workflow `release.yml`, environment `npm`. Configure that GitHub environment's reviewer policy as appropriate. Already-published versions cannot be republished; choose a new version for the first release from this repository.
+Before the first release, configure the npm trusted publisher for `@webview-native-ui/capacitor-plugin` to use the GitHub repository `webview-native-ui/capacitor-plugin`, workflow `release.yml`, environment `npm`. Configure that GitHub environment's reviewer policy as appropriate. Already-published versions cannot be republished; choose a new version for the first release from this repository.
 
 This repository was extracted from `webview-native-ui/ionic-theme-ios27` commit `1831bde5`. Earlier history remains in that repository.
 
@@ -94,6 +100,6 @@ Capacitor migrations run from this repository root. `package.json`, `Package.swi
 
 Add `https://github.com/webview-native-ui/capacitor-plugin.git` in Xcode and select the `NativeUICore` product to use `import NativeUICore` without linking the Capacitor adapter. Both products share the repository release tags; SwiftPM can still fetch Capacitor while resolving the package dependencies.
 
-Capacitor apps continue to use the `RdlaboCapacitorNativeUi` product and `import NativeUIPlugin`. That module re-exports Core, so existing `NativeUI.register` calls keep using the same registration state as the adapter. The root manifest owns both targets; there is no separate nested Swift package.
+Capacitor apps use the `WebviewNativeUiCapacitorPlugin` product and `import NativeUIPlugin`. That module re-exports Core, so existing `NativeUI.register` calls keep using the same registration state as the adapter. The root manifest owns both targets; there is no separate nested Swift package.
 
-CocoaPods continues to compile the adapter and shared sources into the existing plugin pod. This change does not publish a standalone Core pod or implement a Cordova adapter.
+CocoaPods compiles the adapter and shared sources into the `WebviewNativeUiCapacitorPlugin` pod. This change does not publish a standalone Core pod or implement a Cordova adapter.

@@ -29,7 +29,9 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: webview-native-ui/ionic-theme-ios27
-          ref: ${{ inputs.theme_ref || 'main' }}
+          # Use the migrated theme while its first dependency on this npm package awaits publication.
+          # https://github.com/webview-native-ui/ionic-theme-ios27/pull/381
+          ref: ${{ inputs.theme_ref || 'f1064547181d87ac2e2e2359cf088ee6094b0cd0' }}
           path: theme
           persist-credentials: false
       - uses: actions/setup-node@v5
@@ -42,7 +44,7 @@ jobs:
         run: npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP"
       - name: Test real theme demo against candidate archive
         working-directory: theme
-        run: npm run test:native-candidate -- "$RUNNER_TEMP"/rdlabo-capacitor-native-ui-*.tgz --e2e --shard=${{ matrix.shard }}/2
+        run: npm run test:native-candidate -- "$RUNNER_TEMP"/webview-native-ui-capacitor-plugin-*.tgz --e2e --shard=${{ matrix.shard }}/2
         env:
           CI: 'true'
       - uses: actions/upload-artifact@v5

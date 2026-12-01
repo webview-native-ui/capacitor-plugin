@@ -1,4 +1,4 @@
-import { enableNativeUI, type NativeUIHandle } from '@rdlabo/capacitor-native-ui/core';
+import { enableNativeUI, type NativeUIHandle } from '@webview-native-ui/capacitor-plugin/core';
 
 const root = document.querySelector<HTMLElement>('#app')!;
 const host = document.querySelector<HTMLElement>('#rail')!;

@@ -5,12 +5,12 @@ For installation, use the minimal [standard setup](setup.md): `enableNativeUI()`
 Call `enableNativeUI()` once after your application's DOM is mounted. Ionic and explicitly marked HTML controls share the standard Swift renderers. The theme is optional; Web layout, safe areas and spacing belong to your app or theme.
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 const shell = await enableNativeUI();
 ```
 
-Without Ionic, import the same API from `@rdlabo/capacitor-native-ui/core`. That entry does not load Ionic's optional popover integration. See [plain HTML](https://webview-native-ui.com/projects/capacitor-native-ui/docs/framework-independent).
+Without Ionic, import the same API from `@webview-native-ui/capacitor-plugin/core`. That entry does not load Ionic's optional popover integration. See [plain HTML](https://webview-native-ui.com/projects/capacitor-native-ui/docs/framework-independent).
 
 ## Platform behavior
 
@@ -242,10 +242,10 @@ See [upgrading from 1.2.1](https://webview-native-ui.com/projects/capacitor-nati
 
 ## Native project setup
 
-SwiftPM resolves Engine automatically. For an existing CocoaPods app, install the Engine version required by your installed Native UI package:
+SwiftPM resolves Engine automatically. For an existing CocoaPods app, add the [Engine peer override](migration.md#move-to-the-new-npm-package) to the app’s root `package.json` before installing Engine as a direct dependency. Use the version required by the installed plugin:
 
 ```sh
-npm install "@webview-native-ui/engine@$(node -p "require('./node_modules/@rdlabo/capacitor-native-ui/package.json').dependencies['@webview-native-ui/engine']")"
+npm install "@webview-native-ui/engine@$(node -p "require('./node_modules/@webview-native-ui/capacitor-plugin/package.json').dependencies['@webview-native-ui/engine']")"
 ```
 
 Add Engine to the existing application target in `ios/App/Podfile`, outside the generated `def capacitor_pods` block:
@@ -265,7 +265,7 @@ Adjust the path for your project layout and repeat version alignment when upgrad
 On iOS 26+, `experimentalInPlaceFilteringEnabled` defaults to `true`. It enables an experimental **private Apple API** workaround for cold-launch Glass snapshots. To disable it through the Capacitor plugin's startup API:
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 const ui = await enableNativeUI({ experimentalInPlaceFilteringEnabled: false });
 ```

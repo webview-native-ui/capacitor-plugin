@@ -20,13 +20,13 @@ assert.match(requirement, /^\d+\.\d+\.\d+$/, 'npm must pin the same Engine relea
 assert.deepEqual(dependency.requirement.exact, [requirement]);
 const corePackage = JSON.parse(readFileSync('packages/native-ui-core/package.json', 'utf8'));
 assert.equal(corePackage.dependencies['@webview-native-ui/engine'], requirement);
-const podspec = readFileSync('RdlaboCapacitorNativeUi.podspec', 'utf8');
+const podspec = readFileSync('WebviewNativeUiCapacitorPlugin.podspec', 'utf8');
 assert.equal(podspec.match(/s\.dependency 'WebViewNativeUIEngine', '([^']+)'/)?.[1], requirement);
 const gradle = readFileSync('android/build.gradle', 'utf8');
 assert.equal(gradle.match(/implementation 'io\.github\.webview-native-ui:engine:([^']+)'/)?.[1], requirement, 'Android must pin the same Engine release');
 assert(!manifest.dependencies.some(entry => entry.fileSystem), 'Installed plugin must not require sibling npm Swift sources');
 assert.deepEqual(manifest.products.find(p => p.name === 'NativeUICore')?.targets, ['NativeUICore']);
-assert.deepEqual(manifest.products.find(p => p.name === 'RdlaboCapacitorNativeUi')?.targets, ['NativeUIPlugin']);
+assert.deepEqual(manifest.products.find(p => p.name === 'WebviewNativeUiCapacitorPlugin')?.targets, ['NativeUIPlugin']);
 const core = manifest.targets.find(t => t.name === 'NativeUICore');
 assert.equal(core.path, 'packages/native-ui-core/ios/Sources/NativeUICore');
 assert.equal(core.dependencies.length, 1, 'Core must not link a host SDK');

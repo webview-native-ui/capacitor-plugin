@@ -215,15 +215,6 @@ private final class LifecycleBridge: NSObject, CAPBridgeProtocol {
         super.init()
     }
 
-    func getWebView() -> WKWebView? { webView }
-    func isSimulator() -> Bool { isSimEnvironment }
-    func isDevMode() -> Bool { isDevEnvironment }
-    func getStatusBarVisible() -> Bool { statusBarVisible }
-    func getStatusBarStyle() -> UIStatusBarStyle { statusBarStyle }
-    func getUserInterfaceStyle() -> UIUserInterfaceStyle { userInterfaceStyle }
-    func getLocalUrl() -> String { "capacitor://localhost" }
-    func getSavedCall(_ callbackId: String) -> CAPPluginCall? { nil }
-    func releaseCall(callbackId: String) {}
     func plugin(withName: String) -> CAPPlugin? { nil }
     func saveCall(_ call: CAPPluginCall) {}
     func savedCall(withID: String) -> CAPPluginCall? { nil }
@@ -242,9 +233,8 @@ private final class LifecycleBridge: NSObject, CAPBridgeProtocol {
     func setServerBasePath(_ path: String) {}
     func registerPluginType(_ pluginType: CAPPlugin.Type) {}
     func registerPluginInstance(_ pluginInstance: CAPPlugin) {}
+    func registerCallInterceptor(_ name: String, handler: @escaping ([String: Any]) -> Void) {}
     func showAlertWith(title: String, message: String, buttonTitle: String) {}
-    func presentVC(_ viewControllerToPresent: UIViewController, animated flag: Bool, completion: (() -> Void)?) { completion?() }
-    func dismissVC(animated flag: Bool, completion: (() -> Void)?) { completion?() }
 }
 
 private final class PreinteractionSnapshotWindow: UIWindow {

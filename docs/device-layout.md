@@ -8,7 +8,7 @@ After `ion-app` renders, subscribe to `layoutChange`, then read the initial layo
 
 ```ts
 import { Foldable } from '@erkamyaman/capacitor-foldable';
-import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
 const updateLayout = async () => {
@@ -20,7 +20,7 @@ void Foldable.addListener('layoutChange', () => void updateLayout().catch(consol
   .catch(console.error);
 ```
 
-Use Foldable 8.5 or later within version 8. The resolver returns `edge`, `inset` and `toolbarTop` in viewport CSS pixels. The theme applies these values to Web layout; a null edge restores ordinary layout. Native UI handles control projection separately.
+Use Foldable 9.x. The resolver returns `edge`, `inset` and `toolbarTop` in viewport CSS pixels. The theme applies these values to Web layout; a null edge restores ordinary layout. Native UI handles control projection separately.
 
 ## Angular bootstrap
 
@@ -28,7 +28,7 @@ In `src/main.ts`, start Native UI after Angular bootstraps:
 
 ```ts
 import { bootstrapApplication } from '@angular/platform-browser';
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 import { AppComponent } from './app/app.component';
 import { appConfig } from './app/app.config';
 
@@ -46,7 +46,7 @@ Place the device-layout code above in the app shell's existing `afterNextRender`
 After the app shell renders, start Native UI once and connect the device-layout code above:
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 void enableNativeUI().catch(console.error);
 ```
