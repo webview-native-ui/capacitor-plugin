@@ -13,7 +13,7 @@ npm start
 
 Open `http://localhost:4300`. Toggle the rail, add items, open details, go back, and stop the runtime. In a browser, ordinary controls remain the original Web controls; rail controls use Web proxies which forward clicks to those originals. The example owns all CSS and spacing.
 
-For native rendering, use these built assets (`dist`) in a Capacitor 8 iOS project with `@webview-native-ui/capacitor-plugin` as a direct dependency and run `npx cap sync ios`. Native rail availability is detected from iOS device traits; the example never forces unsupported native placement. No Ionic dependency or theme stylesheet is needed.
+For native rendering, use these built assets (`dist`) in a Capacitor 9 iOS project with `@webview-native-ui/capacitor-plugin` as a direct dependency and run `npx cap sync ios`. Native rail availability is detected from iOS device traits; the example never forces unsupported native placement. No Ionic dependency or theme stylesheet is needed.
 
 ## Native UI acceptance test
 

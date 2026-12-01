@@ -11,8 +11,8 @@ Pod::Spec.new do |s|
   s.author = package['author']
   s.source = { :git => package['repository']['url'].sub(/^git\+/, ''), :tag => "v#{s.version}" }
   s.source_files = 'ios/Sources/**/*.{swift,h,m,c,cc,mm,cpp}', 'packages/native-ui-core/ios/Sources/**/*.swift'
-  s.ios.deployment_target = '15.0'
-  s.dependency 'Capacitor'
-  s.dependency 'WebViewNativeUIEngine', '1.1.0'
+  s.ios.deployment_target = '16.0'
+  s.dependency 'Capacitor', '~> 9.0'
+  s.dependency 'WebViewNativeUIEngine', '1.2.0'
   s.swift_version = '5.9'
 end

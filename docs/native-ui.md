@@ -58,7 +58,7 @@ Snapshot preparation uses the same setting with Engine 1.0.7. With the default `
 | Plugin installed or updated         | Run `npx cap sync ios`, then rebuild the native app.                                                                                        |
 | SPM or CocoaPods                    | Keep the existing dependency manager; both are supported.                                                                                   |
 | Optional CocoaPods-to-SPM migration | Run `npx cap spm-migration-assistant`, then link the generated `CapApp-SPM` package to the app target in Xcode.                             |
-| Ordinary native glass               | Requires Xcode 26+, Capacitor 8 and iOS 26+.                                                                                                |
+| Ordinary native glass               | Requires Xcode 26+, Capacitor 9 and iOS 26+.                                                                                                |
 | Web, Android, SSR or older iOS      | Retain the Web implementation.                                                                                                              |
 
 No per-page registration, component list, native callback or Swift view controller is required.
@@ -424,7 +424,7 @@ try {
 }
 ```
 
-For a non-interactive background covered by a custom overlay, use `shell.suspend({ covered: true })` to reuse prepared native images. This works with HTML sources without Ionic or theme CSS. Images retain the native capture's dimensions and their offset from the source DOM; they do not resize the application's controls. The browser applies subsequent translation and scaling together with the source. Resume after the overlay closes to restore live Native UI. No image is captured on the presentation path; missing images or unsupported native binaries retain the existing Web fallback. Android app-local Compose extensions use the same handoff on API 26+, including translucent content captured with its background; API 24–25 retain Web fallback for covered surfaces. Use plain `suspend()` whenever the Web controls must remain interactive, including navigation. A plain suspension takes precedence over a nested covered suspension.
+For a non-interactive background covered by a custom overlay, use `shell.suspend({ covered: true })` to reuse prepared native images. This works with HTML sources without Ionic or theme CSS. Images retain the native capture's dimensions and their offset from the source DOM; they do not resize the application's controls. The browser applies subsequent translation and scaling together with the source. Resume after the overlay closes to restore live Native UI. No image is captured on the presentation path; missing images or unsupported native binaries retain the existing Web fallback. Android app-local Compose extensions use the same handoff on API 26+, including translucent content captured with its background. Use plain `suspend()` whenever the Web controls must remain interactive, including navigation. A plain suspension takes precedence over a nested covered suspension.
 
 Suspensions are nestable and `resume()` is idempotent. Native projection resumes only after every active suspension has been released, using the current DOM rather than a stale snapshot.
 

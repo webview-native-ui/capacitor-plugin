@@ -26,7 +26,7 @@ iPhone Duo support and Vertical Bars are stable starting with version 2.0.0.
 
 ### 1. Install and load the standalone stylesheet
 
-Start with your existing Ionic app (Ionic `>=8.8.1 <10`, Capacitor 8). Existing Foldable installations must meet the [device-layout API requirement](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars#use-with-capacitor-foldable): version 8.5 or later within version 8. Install Native UI, the layout stylesheet package and the required device-state plugin together:
+Start with your existing Ionic app (Ionic `>=8.8.1 <10`, Capacitor 9). Existing Foldable installations must meet the [device-layout API requirement](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars#use-with-capacitor-foldable): version 9.x. Install Native UI, the layout stylesheet package and the required device-state plugin together:
 
 ```bash
 npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin @erkamyaman/capacitor-foldable

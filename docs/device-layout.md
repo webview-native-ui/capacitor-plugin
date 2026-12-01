@@ -20,7 +20,7 @@ void Foldable.addListener('layoutChange', () => void updateLayout().catch(consol
   .catch(console.error);
 ```
 
-Use Foldable 8.5 or later within version 8. The resolver returns `edge`, `inset` and `toolbarTop` in viewport CSS pixels. The theme applies these values to Web layout; a null edge restores ordinary layout. Native UI handles control projection separately.
+Use Foldable 9.x. The resolver returns `edge`, `inset` and `toolbarTop` in viewport CSS pixels. The theme applies these values to Web layout; a null edge restores ordinary layout. Native UI handles control projection separately.
 
 ## Angular bootstrap
 

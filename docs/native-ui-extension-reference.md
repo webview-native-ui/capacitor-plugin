@@ -41,7 +41,7 @@ This uses WebKit's internal overflow-view hierarchy without private class names.
 
 | `placement`            | Behavior                                                                              |
 | ---------------------- | ------------------------------------------------------------------------------------- |
-| Omitted or `'element'` | Hosts native content in the source element's Web frame on iOS 26+ or Android API 24+. |
+| Omitted or `'element'` | Hosts native content in the source element's Web frame on iOS 26+ or Android API 26+. |
 | `'tab-accessory'`      | Attaches the View to a projected tab bar's system SwiftUI tab accessory on iOS 26.1+. |
 
 Extensions are independent of `controls` and `ionic.auto`, including with `enableVerticalControlArea()`. The application controls their presentation: return `null` from the reader when a source should stay on the Web, then call `markForCheck()` when that condition changes. Accessories still require their supported native tab host.

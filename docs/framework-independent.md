@@ -2,7 +2,7 @@
 
 Add native buttons to an existing Web app without Ionic or theme CSS. Keep labels, state, and click handlers on ordinary HTML elements. Standard buttons require no custom Swift registration.
 
-Use a Capacitor 8 app with an iOS project, Xcode 26+, and an iOS 26+ device or simulator. Browsers and Android retain Web controls. For custom Android native content, use [Kotlin/Compose extensions](https://webview-native-ui.com/projects/capacitor-native-ui/docs/native-ui-extensions#2b-register-compose-content-on-android).
+Use a Capacitor 9 app with an iOS project, Xcode 26+, and an iOS 26+ device or simulator. Browsers and Android retain Web controls. For custom Android native content, use [Kotlin/Compose extensions](https://webview-native-ui.com/projects/capacitor-native-ui/docs/native-ui-extensions#2b-register-compose-content-on-android).
 
 Start with [how projection works](https://webview-native-ui.com/projects/capacitor-native-ui/docs/readme#how-projection-works): the HTML element remains the source while native controls or Web proxies provide its presentation.
 
@@ -20,7 +20,7 @@ Keep your existing Capacitor installation and add Native UI and Foldable togethe
 npm install @webview-native-ui/capacitor-plugin @erkamyaman/capacitor-foldable
 ```
 
-The `/core` entry requires `@capacitor/core` but no Ionic dependencies. If this is currently a browser-only application, configure its Capacitor 8 iOS project before running native controls.
+The `/core` entry requires `@capacitor/core` but no Ionic dependencies. If this is currently a browser-only application, configure its Capacitor 9 iOS project before running native controls.
 
 ## 2. Mark source controls
 
@@ -75,7 +75,7 @@ Reuse the runtime from step 3 **without `verticalBars.placement`**. Native UI th
 
 Follow [Foldable integration](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars#with-application-owned-css-or-without-ionic):
 
-1. Use Foldable 8.5 or later within version 8. At application startup, subscribe to `layoutChange` **before** the initial read, and resolve each report with `resolveVerticalBarsLayout(Foldable)` from `@webview-native-ui/capacitor-plugin/integration`.
+1. Use Foldable 9.x. At application startup, subscribe to `layoutChange` **before** the initial read, and resolve each report with `resolveVerticalBarsLayout(Foldable)` from `@webview-native-ui/capacitor-plugin/integration`.
 2. Apply the resolver's `edge`, `inset` **and `toolbarTop`** through your application's existing layout state and CSS. Reserve the inset on the reported logical side and position the rail toolbar at the reported origin. Preserve your own defaults for undefined fields; do not invent device dimensions. A display change may alter `toolbarTop` without changing edge or inset, which is why the standard connection uses `layoutChange`.
 3. On a null or unavailable edge, restore ordinary spacing and call `shell.disableVerticalControlArea()`; when an edge returns, call `shell.enableVerticalControlArea()`. Serialize these changes with your application's layout updates.
 

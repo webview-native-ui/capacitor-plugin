@@ -12,7 +12,7 @@ Extensions use the same [projection model](https://docs.rdlabo.dev/projects/capa
 
 ## Before you start
 
-Start with an existing Capacitor 8 app and install the plugin if you have not already:
+Start with an existing Capacitor 9 app and install the plugin if you have not already:
 
 ```sh
 npm install @webview-native-ui/capacitor-plugin @erkamyaman/capacitor-foldable
@@ -20,7 +20,7 @@ npm install @webview-native-ui/capacitor-plugin @erkamyaman/capacitor-foldable
 
 Choose the native platform you want to support:
 
-- **Android:** use your Capacitor Android project and an API 24+ device or emulator. Follow step 1, then the [Kotlin/Compose registration](#2b-register-compose-content-on-android), and steps 3–4. No iOS project, Xcode, Ionic, or theme package is required.
+- **Android:** use your Capacitor Android project and an API 26+ device or emulator. Follow step 1, then the [Kotlin/Compose registration](#2b-register-compose-content-on-android), and steps 3–4. No iOS project, Xcode, Ionic, or theme package is required.
 - **iOS:** use your Capacitor iOS project, Xcode 26+, and an iOS 26+ device or simulator. Follow step 1, the [SwiftUI registration](#2a-register-a-swiftui-view-on-ios), and steps 3–4. To also project standard controls, follow [Ionic setup](https://docs.rdlabo.dev/projects/capacitor-native-ui/docs/setup) or [HTML setup](https://docs.rdlabo.dev/projects/capacitor-native-ui/docs/framework-independent).
 - **Both:** share the DOM reader from step 1 and register native content for the same name on each platform.
 

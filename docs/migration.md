@@ -6,6 +6,8 @@ title: Migration
 
 ## Move to the new npm package
 
+Upgrade the app to Capacitor 9 before switching packages. Use Node.js 24 or newer, an iOS deployment target of at least 16, and Android minSdk 26 with compileSdk 37. Follow the [Capacitor 9 app migration guide](https://capacitorjs.com/docs/updating/9-0).
+
 Migrate after the first `@webview-native-ui/capacitor-plugin` release is available on npm. If your Ionic theme uses the plugin, select a theme release that supports the new package name.
 
 1. From the Capacitor app directory, replace the dependency. Commit the resulting manifest and lockfile together.
@@ -144,7 +146,7 @@ For apps using both the theme and native controls, install both as direct applic
 npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin @erkamyaman/capacitor-foldable
 ```
 
-For native controls with your existing Web appearance, follow [Native UI only](https://webview-native-ui.com/projects/capacitor-native-ui/docs/setup). Install the native package directly and keep your existing Web styles. The plugin no longer requires theme variables to select supported controls; Web layout remains the responsibility of your app or theme. Native startup requires Capacitor 8. The Ionic adapter requires Ionic 8.8.1 or later within Ionic 8 or 9; the `/core` entry does not require Ionic.
+For native controls with your existing Web appearance, follow [Native UI only](https://webview-native-ui.com/projects/capacitor-native-ui/docs/setup). Install the native package directly and keep your existing Web styles. The plugin no longer requires theme variables to select supported controls; Web layout remains the responsibility of your app or theme. Native startup requires Capacitor 9. The Ionic adapter requires Ionic 8.8.1 or later within Ionic 8 or 9; the `/core` entry does not require Ionic.
 
 ### 2. Replace native imports
 

@@ -14,12 +14,11 @@ mkdir -p "$ENGINE_PODS_TEMP/node_modules/@webview-native-ui/engine"
 tar -xzf "$ENGINE_PODS_TEMP/$archive" --strip-components=1 -C "$ENGINE_PODS_TEMP/node_modules/@webview-native-ui/engine"
 mkdir -p "$ENGINE_PODS_TEMP/ios/App"
 cat > "$ENGINE_PODS_TEMP/ios/App/Podfile" <<RUBY
-platform :ios, '15.0'
+platform :ios, '16.0'
 install! 'cocoapods', :integrate_targets => false
 use_frameworks!
 def capacitor_pods
   pod 'Capacitor', :path => '$ENGINE_PODS_CAPACITOR'
-  pod 'CapacitorCordova', :path => '$ENGINE_PODS_CAPACITOR'
   pod 'WebviewNativeUiCapacitorPlugin', :path => '../../node_modules/@webview-native-ui/capacitor-plugin'
 end
 target 'App' do

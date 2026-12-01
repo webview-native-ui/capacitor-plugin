@@ -1,6 +1,6 @@
 # Set up Native UI in an Ionic app
 
-Use this guide for an Ionic app with Capacitor 8 and the iOS 27 theme. To keep your current theme, follow [Set up Vertical Bars with an existing theme](ionic-vertical-bars.md). Ordinary controls and **Vertical Bars are enabled by default**; the device determines whether a native rail is available.
+Use this guide for an Ionic app with Capacitor 9 and the iOS 27 theme. To keep your current theme, follow [Set up Vertical Bars with an existing theme](ionic-vertical-bars.md). Ordinary controls and **Vertical Bars are enabled by default**; the device determines whether a native rail is available.
 
 ## 1. Install the packages
 
@@ -10,7 +10,7 @@ If your app already depends on `@rdlabo/capacitor-native-ui`, follow the [packag
 npm install @webview-native-ui/capacitor-plugin @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable
 ```
 
-The iOS build requires an iOS project. This setup uses the iOS 27 theme preset and Foldable 8.5 or later within version 8.
+The iOS build requires an iOS project. This setup uses the iOS 27 theme preset and Foldable 9.x.
 
 ## 2. Configure the theme
 

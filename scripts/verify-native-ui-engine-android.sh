@@ -1,5 +1,5 @@
 #!/bin/sh
-# JDK 21 and Android SDK 36. Optional first argument selects a running emulator.
+# JDK 21 and Android SDK 37. Optional first argument selects a running emulator.
 set -eu
 repo=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 plugin="$repo/android"
