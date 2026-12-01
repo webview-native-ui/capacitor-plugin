@@ -28,7 +28,7 @@ Engine 1.0.11 declares a Capacitor 8 peer dependency. With Capacitor 9, npm’s 
 
    ```sh
    npm uninstall @rdlabo/capacitor-native-ui
-   npm install @webview-native-ui/capacitor-plugin
+   npm install @webview-native-ui/capacitor-plugin@next
    ```
 
 2. Replace the package prefix in application imports, lazy imports, test mocks, and bundler aliases. Keep the existing subpath. For example, `@rdlabo/capacitor-native-ui/core` becomes `@webview-native-ui/capacitor-plugin/core`. The same replacement applies to the root entry, `/integration`, and `/vertical-bars`.
@@ -73,7 +73,7 @@ npm install @rdlabo/ionic-theme-ios27@latest
 For applications using device rail geometry or Native UI, update all three packages, including Foldable. They are versioned independently; use compatible versions according to the theme's peer dependency:
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@latest @webview-native-ui/capacitor-plugin@latest @erkamyaman/capacitor-foldable@latest
+npm install @rdlabo/ionic-theme-ios27@latest @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@latest
 ```
 
 The resolver import below supplies layout values without enabling native projection. Theme-only applications without a device rail can skip the device geometry step.
@@ -157,7 +157,7 @@ npm install @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable
 For apps using both the theme and native controls, install both as direct application dependencies:
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin @erkamyaman/capacitor-foldable
+npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable
 ```
 
 For native controls with your existing Web appearance, follow [Native UI only](https://webview-native-ui.com/projects/capacitor-native-ui/docs/setup). Install the native package directly and keep your existing Web styles. The plugin no longer requires theme variables to select supported controls; Web layout remains the responsibility of your app or theme. Native startup requires Capacitor 9. The Ionic adapter requires Ionic 8.8.1 or later within Ionic 8 or 9; the `/core` entry does not require Ionic.

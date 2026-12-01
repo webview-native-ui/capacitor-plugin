@@ -17,7 +17,7 @@ For Vertical Bars in an app using `ion-tabs`, `ion-toolbar` or other Ionic compo
 Keep your existing Capacitor installation and add Native UI and Foldable together:
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin @erkamyaman/capacitor-foldable
+npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable
 ```
 
 The `/core` entry requires `@capacitor/core` but no Ionic dependencies. If this is currently a browser-only application, configure its Capacitor 9 iOS project before running native controls.

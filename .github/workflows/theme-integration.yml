@@ -31,7 +31,7 @@ jobs:
           repository: webview-native-ui/ionic-theme-ios27
           # Use the migrated theme while its first dependency on this npm package awaits publication.
           # https://github.com/webview-native-ui/ionic-theme-ios27/pull/381
-          ref: ${{ inputs.theme_ref || '4c363d71ebfc335a36a688211d01ee4c24c35db3' }}
+          ref: ${{ inputs.theme_ref || 'c25930605801e72009b346eb2e639948c0fa341f' }}
           path: theme
           persist-credentials: false
       - uses: actions/setup-node@v5
