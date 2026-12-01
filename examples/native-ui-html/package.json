@@ -10,11 +10,6 @@
     "@capacitor/core": "^9.0.0",
     "@webview-native-ui/capacitor-plugin": "file:../.."
   },
-  "overrides": {
-    "@webview-native-ui/engine": {
-      "@capacitor/core": "$@capacitor/core"
-    }
-  },
   "devDependencies": {
     "esbuild": "^0.28.1"
   }
