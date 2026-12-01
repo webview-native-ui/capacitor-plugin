@@ -2,6 +2,8 @@
 
 `@webview-native-ui/capacitor-plugin` renders supported Web controls natively on iOS, provides Android Dynamic Color, and lets apps add custom SwiftUI and Compose views.
 
+For Capacitor 8 apps, keep using `@rdlabo/capacitor-native-ui@2`.
+
 Already using `@rdlabo/capacitor-native-ui`? Follow the [package rename migration guide](docs/migration.md#move-to-the-new-npm-package).
 
 For a complete Ionic app setup combining iOS Native UI and Android Dynamic Color, follow [WebView Native UI Standard setup](https://webview-native-ui.com/standard-setup).

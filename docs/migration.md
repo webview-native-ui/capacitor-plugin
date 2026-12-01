@@ -6,6 +6,8 @@ title: Migration
 
 ## Move to the new npm package
 
+For Capacitor 8 apps, keep using `@rdlabo/capacitor-native-ui@2`.
+
 Upgrade the app to Capacitor 9 before switching packages. Use Node.js 24 or newer, an iOS deployment target of at least 16, and Android minSdk 26 with compileSdk 37. Follow the [Capacitor 9 app migration guide](https://capacitorjs.com/docs/updating/9-0).
 
 Migrate after the first `@webview-native-ui/capacitor-plugin` release is available on npm. If your Ionic theme uses the plugin, select a theme release that supports the new package name.
