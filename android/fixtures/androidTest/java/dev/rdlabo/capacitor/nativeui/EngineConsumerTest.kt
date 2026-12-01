@@ -34,8 +34,6 @@ class EngineConsumerTest {
             val deadline=System.currentTimeMillis()+10000
             while(js("typeof prepare")!="\"function\"" && System.currentTimeMillis()<deadline) Thread.sleep(20)
             awaitJS("prepare()")
-            val firstCapture = java.io.File(activity.cacheDir, "native-ui-snapshots")
-                .listFiles()?.singleOrNull { it.extension == "png" }?.readBytes()
             val samples=java.util.Collections.synchronizedList(mutableListOf<Bitmap>())
             val handler=Handler(Looper.getMainLooper());val pending=java.util.concurrent.atomic.AtomicInteger()
             lateinit var sample:Runnable
@@ -72,7 +70,6 @@ class EngineConsumerTest {
             }
             if(delta>2) {
                 val directory=java.io.File(instrumentation.targetContext.cacheDir,"projection-failure").apply{mkdirs()}
-                firstCapture?.let { java.io.File(directory, "first-capture.png").writeBytes(it) }
                 java.io.File(directory,"baseline.png").outputStream().use{baseline.compress(Bitmap.CompressFormat.PNG,100,it)}
                 java.io.File(directory,"actual.png").outputStream().use{worst.compress(Bitmap.CompressFormat.PNG,100,it)}
                 android.util.Log.e("EngineConsumerTest","$difference artifacts=$directory")

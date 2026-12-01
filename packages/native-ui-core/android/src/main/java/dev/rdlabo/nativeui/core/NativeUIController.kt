@@ -2,6 +2,7 @@ package dev.rdlabo.capacitor.nativeui
 
 import android.graphics.RectF
 import io.github.webview_native_ui.engine.NativeUIClippedView
+import io.github.webview_native_ui.engine.NativeUIWebReadiness
 import io.github.webview_native_ui.engine.NativeUISnapshots
 import java.io.File
 import android.os.Handler
@@ -37,6 +38,7 @@ class NativeUIController(
     private var revision = 0L
     private var sequence = 0L
     private var paused = false
+    private var needsFirstWebDraw = true
     private val entries = linkedMapOf<String, Entry>()
     private val pending = mutableMapOf<String, (Boolean) -> Unit>()
     private val layoutListener = View.OnLayoutChangeListener { _, l, t, r, b, oldL, oldT, oldR, oldB ->
@@ -66,6 +68,7 @@ class NativeUIController(
         clearViews()
         revision = 0
         sequence = 0
+        needsFirstWebDraw = true
         call.resolve(JSONObject().put("supported", true).put("coveredSnapshots", snapshots.supported).put("extensions", org.json.JSONArray(NativeUI.renderers.keys.toList())))
     }
 
@@ -136,6 +139,24 @@ class NativeUIController(
     }
 
     fun coveredSnapshot(call: NativeUICall) = onMain(call) {
+        // A laid-out WebView can still have a black backing surface during startup.
+        // Capture translucent native content only after the page has drawn underneath it.
+        if (needsFirstWebDraw && call.getString("action") == "prepare") {
+            val requestedRevision = revision
+            NativeUIWebReadiness.draw(webView, { !paused && revision == requestedRevision }) { ready ->
+                if (ready) {
+                    needsFirstWebDraw = false
+                    onMain(call) { handleCoveredSnapshot(call) }
+                } else {
+                    call.resolve(JSONObject())
+                }
+            }
+        } else {
+            handleCoveredSnapshot(call)
+        }
+    }
+
+    private fun handleCoveredSnapshot(call: NativeUICall) {
         val web = webView
         snapshots.handle(call.data, activity.window, web,
             frames = { ids, requestedRevision ->

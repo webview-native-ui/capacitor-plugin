@@ -65,7 +65,6 @@ jobs:
         with:
           api-level: 35
           arch: x86_64
-          emulator-options: -no-window -gpu swangle -no-snapshot -noaudio -no-boot-anim
           script: sh scripts/verify-native-ui-engine-android.sh emulator-5554
       - name: Upload Android instrumentation reports on failure
         if: failure()
