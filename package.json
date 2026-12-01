@@ -101,7 +101,12 @@
   },
   "dependencies": {
     "@rdlabo/ionic-theme-utils": "0.1.5",
-    "@webview-native-ui/engine": "1.1.0"
+    "@webview-native-ui/engine": "1.0.11"
+  },
+  "overrides": {
+    "@webview-native-ui/engine": {
+      "@capacitor/core": "$@capacitor/core"
+    }
   },
   "devDependencies": {
     "@capacitor/cli": "^9.0.0",

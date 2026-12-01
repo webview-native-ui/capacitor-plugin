@@ -4,6 +4,8 @@
 
 For Capacitor 8 apps, keep using `@rdlabo/capacitor-native-ui@2`.
 
+For Capacitor 9, configure the [Engine peer dependency override](docs/migration.md#move-to-the-new-npm-package) in the app’s root `package.json` before installation.
+
 Already using `@rdlabo/capacitor-native-ui`? Follow the [package rename migration guide](docs/migration.md#move-to-the-new-npm-package).
 
 For a complete Ionic app setup combining iOS Native UI and Android Dynamic Color, follow [WebView Native UI Standard setup](https://webview-native-ui.com/standard-setup).

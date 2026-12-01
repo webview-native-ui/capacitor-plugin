@@ -12,6 +12,18 @@ Upgrade the app to Capacitor 9 before switching packages. Use Node.js 24 or newe
 
 Migrate after the first `@webview-native-ui/capacitor-plugin` release is available on npm. If your Ionic theme uses the plugin, select a theme release that supports the new package name.
 
+Engine 1.0.11 declares a Capacitor 8 peer dependency. For Capacitor 9, add this override to the app’s root `package.json` before installing the plugin. The app must declare `@capacitor/core` as a direct dependency.
+
+```json
+{
+  "overrides": {
+    "@webview-native-ui/engine": {
+      "@capacitor/core": "$@capacitor/core"
+    }
+  }
+}
+```
+
 1. From the Capacitor app directory, replace the dependency. Commit the resulting manifest and lockfile together.
 
    ```sh
