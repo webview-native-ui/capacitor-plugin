@@ -66,3 +66,11 @@ jobs:
           api-level: 35
           arch: x86_64
           script: sh scripts/verify-native-ui-engine-android.sh emulator-5554
+      - name: Upload Android instrumentation reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: android-instrumentation-reports
+          path: |
+            android/build/reports/androidTests/
+            android/build/outputs/androidTest-results/
