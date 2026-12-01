@@ -15,7 +15,7 @@ Extensions use the same [projection model](https://docs.rdlabo.dev/projects/capa
 Start with an existing Capacitor 9 app and install the plugin if you have not already:
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin @erkamyaman/capacitor-foldable
+npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable
 ```
 
 Choose the native platform you want to support:

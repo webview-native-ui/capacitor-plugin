@@ -242,7 +242,7 @@ See [upgrading from 1.2.1](https://webview-native-ui.com/projects/capacitor-nati
 
 ## Native project setup
 
-SwiftPM resolves Engine automatically. For an existing CocoaPods app, install the Engine version required by your installed Native UI package:
+SwiftPM resolves Engine automatically. For an existing CocoaPods app, add the [Engine peer override](migration.md#move-to-the-new-npm-package) to the app’s root `package.json` before installing Engine as a direct dependency. Use the version required by the installed plugin:
 
 ```sh
 npm install "@webview-native-ui/engine@$(node -p "require('./node_modules/@webview-native-ui/capacitor-plugin/package.json').dependencies['@webview-native-ui/engine']")"
