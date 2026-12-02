@@ -17,7 +17,7 @@ Install the plugin as a direct application dependency, sync, then rebuild the
 Android app. Updating JavaScript alone cannot add a native method to an installed APK.
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next
+npm install @webview-native-ui/capacitor-plugin@9
 npx cap sync android
 npx cap run android
 ```
