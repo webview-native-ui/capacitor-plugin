@@ -2,5 +2,5 @@
   "compilerOptions": {
     "strict": true
   },
-  "files": ["packages/native-ui-core/src/native/definitions.ts"]
+  "files": ["node_modules/@webview-native-ui/engine/src/controls/definitions.ts"]
 }

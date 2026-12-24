@@ -1,6 +1,6 @@
 # Native UI Core
 
-Private workspace inside capacitor-plugin containing host-independent DOM synchronization and native rendering. Capacitor remains the primary supported host; this boundary permits future adapters without duplicating renderers.
+The Capacitor and Cordova adapters use this workspace for host registration, compatibility entry points and the Swift and Kotlin renderers. The Web control runtime and its behavioral tests live in `@webview-native-ui/engine/controls`. All entry points share the same Engine session and integration state.
 
 Run `npm ci`, `npm run build`, and `npm test` at the repository root. The plugin build embeds this workspace into its distribution; Core requires no separate publication. SwiftPM exposes the NativeUICore product from the repository root and compiles Swift sources here directly. Edit Android sources here and run `npm run sync:core` at the root to update its committed copy.
 

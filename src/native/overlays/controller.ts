@@ -1,1 +1,1 @@
-export * from '../../../packages/native-ui-core/dist/native/overlays/controller.js';
+export { createOverlayController } from '@webview-native-ui/engine/controls/ionic';

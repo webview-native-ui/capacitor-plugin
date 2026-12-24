@@ -1,2 +1,2 @@
 import '../host.js';
-export * from '../../packages/native-ui-core/dist/native/activation.js';
+export { configureNativeTransition, enableNativeUI, NativeUI, defineNativeUI } from '../../packages/native-ui-core/dist/native/index.js';

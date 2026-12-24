@@ -1,4 +1,4 @@
-import { expect, test, vi } from 'vitest';
+import { expect, test } from 'vitest';
 
 test('Core works without an installed host and rejects accidental host replacement', async () => {
   const { nativeUIHost, installNativeUIHost, nativeUIPlugin } = await import('../src/host');
@@ -6,6 +6,11 @@ test('Core works without an installed host and rejects accidental host replaceme
   expect(nativeUIHost.getPlatform()).toBe('web');
   const fallback = await enableNativeUI({ controls: false });
   expect(fallback.getStatus().state).toBe('web');
+  const ionic = await import('../src/index');
+  expect(await ionic.enableNativeUI({ controls: false })).toBe(fallback);
+  const integration = await import('../src/native-integration/index');
+  const engine = await import('@webview-native-ui/engine/integration');
+  expect(integration.setNativeUIIntegration).toBe(engine.setNativeUIIntegration);
   await fallback.destroy();
   const plugin = {
     marker: 42,
@@ -24,24 +29,4 @@ test('Core works without an installed host and rejects accidental host replaceme
   installNativeUIHost({ ...host, getPlatform: () => 'unexpected-replacement' });
   expect(nativeUIHost.getPlatform()).toBe('ios');
   expect(() => installNativeUIHost({ ...host, plugin: {} as typeof host.plugin })).toThrow('already installed');
-});
-
-test('host listener teardown still runs after registration times out', async () => {
-  vi.useFakeTimers();
-  try {
-    const { boundedListener } = await import('../src/native/shared/bridge');
-    let complete!: (value: { remove(): Promise<void> }) => void;
-    const pending = new Promise<{ remove(): Promise<void> }>((resolve) => {
-      complete = resolve;
-    });
-    const result = expect(boundedListener(pending)).rejects.toThrow('timed out');
-    await vi.advanceTimersByTimeAsync(5001);
-    await result;
-    const remove = vi.fn(async () => {});
-    complete({ remove });
-    await vi.advanceTimersByTimeAsync(0);
-    expect(remove).toHaveBeenCalledTimes(1);
-  } finally {
-    vi.useRealTimers();
-  }
 });
