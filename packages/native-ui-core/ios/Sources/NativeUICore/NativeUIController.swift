@@ -471,7 +471,7 @@ public final class NativeUIController: NSObject, UITabBarDelegate {
             guard #available(iOS 26.0, *) else { call.reject("Requires iOS 26"); return }
             let next = call.getInt("revision") ?? 0
             guard next > self.revision else { call.resolve(["revision": self.revision]); return }
-            guard let webView = self.environment.webView(), let parent = webView.superview else {
+            guard let webView = self.environment.webView(), let container = webView.superview else {
                 call.reject("WebView unavailable"); return
             }
             // Decode and validate the entire batch before changing visible controls.
@@ -631,6 +631,9 @@ public final class NativeUIController: NSObject, UITabBarDelegate {
             }
             let host = self.host ?? NativeUIHost()
             self.host = host
+            // SwiftUI exposes the represented controller's root, but not siblings
+            // added to its container. Keep controls inside that accessibility tree.
+            let parent: UIView = self.environment.viewController()?.viewIfLoaded === webView ? webView : container
             host.frame = parent.bounds
             host.autoresizingMask = [.flexibleWidth, .flexibleHeight]
             host.backgroundColor = .clear

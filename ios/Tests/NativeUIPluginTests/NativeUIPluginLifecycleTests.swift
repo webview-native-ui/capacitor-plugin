@@ -150,9 +150,23 @@ final class NativeUIPluginLifecycleTests: XCTestCase {
         await fulfillment(of: [released], timeout: 3)
     }
 
-    @MainActor private func project() async throws -> (plugin: NativeUIPlugin, bridge: LifecycleBridge, host: NativeUIHost) {
-        guard #available(iOS 26.0, *) else { throw XCTSkip("Requires native UI projection") }
+    @MainActor func testRootWebViewContainsAccessibleControlsInItsOwnCoordinateSpace() async throws {
         let bridge = LifecycleBridge()
+        let source = try XCTUnwrap(bridge.webView)
+        let container = try XCTUnwrap(source.superview)
+        bridge.viewController?.view = source
+        container.addSubview(source)
+        source.frame.origin = CGPoint(x: 12, y: 24)
+        let fixture = try await project(bridge: bridge)
+        let button = try XCTUnwrap(fixture.host.subviews.first)
+        XCTAssertTrue(button.isDescendant(of: source))
+        XCTAssertEqual(button.accessibilityIdentifier, "action")
+        XCTAssertEqual(button.accessibilityLabel, "Share")
+        XCTAssertEqual(button.convert(button.bounds, to: source).origin, CGPoint(x: 16, y: 60))
+    }
+
+    @MainActor private func project(bridge: LifecycleBridge = LifecycleBridge()) async throws -> (plugin: NativeUIPlugin, bridge: LifecycleBridge, host: NativeUIHost) {
+        guard #available(iOS 26.0, *) else { throw XCTSkip("Requires native UI projection") }
         let plugin = NativeUIPlugin()
         plugin.bridge = bridge
         plugin.webView = bridge.webView
