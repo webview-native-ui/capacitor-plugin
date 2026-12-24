@@ -234,7 +234,7 @@ public final class NativeUIController: NSObject, UITabBarDelegate {
                         effect.isHidden = true
                         self.restoreTopEdge = { [weak effect] in effect?.isHidden = hidden }
                     }
-                    call.resolve(["supported": true, "extensions": NativeUI.names, "modalAnimation": true, "connectionState": true, "coveredSnapshots": true, "nativeScroll": true])
+                    call.resolve(["supported": true, "extensions": NativeUI.names, "modalAnimation": true, "connectionState": true, "coveredSnapshots": true, "supportsImageSourceIds": true, "nativeScroll": true])
                 }
                 else { call.resolve(["supported": false]) }
             }

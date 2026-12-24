@@ -9,4 +9,4 @@ export type {
   NativeUIControls,
 } from './native/index.js';
 
-export { applyFoldStateClasses } from './native/foldable/fold-state.js';
+export { applyFoldStateClasses } from '@webview-native-ui/engine/controls';

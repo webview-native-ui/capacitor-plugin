@@ -1,1 +1,1 @@
-export * from '../../packages/native-ui-core/dist/native/runtime.js';
+export { createRuntime } from '@webview-native-ui/engine/controls';
